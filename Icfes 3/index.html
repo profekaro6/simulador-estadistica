@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Estadística Tipo ICFES - Grado 11</title>
+    <style>
+        :root {
+            --primary: #990000;
+            --primary-light: #cc0000;
+            --primary-dark: #660000;
+            --bg: #fdfbfb;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --success: #2f855a;
+            --error: #c53030;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(153, 0, 0, 0.08);
+            border-top: 6px solid var(--primary);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-around;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .timer-highlight {
+            color: var(--error);
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            background-color: #fff5f5;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #fed7d7;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .progress-container {
+            margin-bottom: 25px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary-light);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .question-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--primary-dark);
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .option-item:hover {
+            background-color: #fff5f5;
+            border-color: var(--primary-light);
+        }
+
+        .option-item.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn:disabled {
+            background-color: var(--border);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Vista de Resultados */
+        .results-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #fff5f5;
+            border: 4px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 15px auto;
+            color: var(--primary-dark);
+        }
+
+        .score-num {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .score-label {
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .review-section {
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .review-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .review-item.correct-bg {
+            border-left: 5px solid var(--success);
+        }
+
+        .review-item.incorrect-bg {
+            border-left: 5px solid var(--error);
+        }
+
+        .review-status {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .status-correct { color: var(--success); }
+        .status-incorrect { color: var(--error); }
+
+        .feedback-box {
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: #edf2f7;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #4a5568;
+        }
+
+        .sending-loader {
+            text-align: center;
+            color: var(--primary-light);
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Prueba de Estadística Tipo ICFES</h1>
+        <div class="meta-info">
+            <span>Grado: 11</span>
+            <span class="timer-highlight" id="global-timer-display">Tiempo: 26:00</span>
+        </div>
+    </header>
+
+    <!-- PANTALLA 1: REGISTRO -->
+    <div id="setup-screen">
+        <div class="form-group">
+            <label for="student-name">Nombre Completo del Estudiante:</label>
+            <input type="text" id="student-name" placeholder="Ej. Juan Pérez">
+        </div>
+        <div class="form-group">
+            <label for="student-group">Grupo / Curso:</label>
+            <select id="student-group">
+                <option value="1101">1101</option>
+                <option value="1102">1102</option>
+                <option value="1103">1103</option>
+            </select>
+        </div>
+        <button class="btn" id="start-btn" disabled>Iniciar Simulacro</button>
+    </div>
+
+    <!-- PANTALLA 2: PREGUNTAS -->
+    <div id="quiz-screen" class="hidden">
+        <div class="progress-container">
+            <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+            <div class="progress-text">
+                <span id="progress-count">Pregunta 1 de 20</span>
+                <span>Selecciona una opción para habilitar 'Siguiente'</span>
+            </div>
+        </div>
+
+        <div id="question-box">
+            <p class="question-title" id="question-text">Cargando pregunta...</p>
+            <ul class="options-list" id="options-container"></ul>
+        </div>
+
+        <button class="btn" id="next-btn" disabled>Siguiente</button>
+    </div>
+
+    <!-- PANTALLA 3: RESULTADOS -->
+    <div id="result-screen" class="hidden">
+        <div class="results-header">
+            <h2>¡Simulacro Finalizado!</h2>
+            <p id="student-summary"></p>
+            <div class="score-circle">
+                <span class="score-num" id="score-text">0/20</span>
+                <span class="score-label">Correctas</span>
+            </div>
+            <p id="percentage-text" style="font-weight: bold; font-size: 16px;"></p>
+            <div id="sheet-status" class="sending-loader">Enviando respuestas al docente...</div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;">
+        <h3>Revisión Pedagógica y Retroalimentación</h3>
+        
+        <div class="review-section" id="review-container"></div>
+    </div>
+</div>
+
+<script>
+    // ⚠️ REEMPLAZA EL CONTENIDO DE ABAJO ÚNICAMENTE CON TU URL REAL DE GOOGLE APPS SCRIPT
+    const SCRIPT_URL = 'TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI';
+
+    const questions = [
+        {
+            id: 1,
+            q: "1. En un grupo de 30 estudiantes, 12 prefieren leer, 10 prefieren ver videos y 8 prefieren escuchar podcasts. ¿Cuál es la moda?",
+            options: ["A. Leer", "B. Ver videos", "C. Escuchar podcasts", "D. No hay moda"],
+            correct: 0,
+            feedback: "La moda es la categoría con mayor frecuencia. “Leer” tiene 12 respuestas, que es el valor más alto."
+        },
+        {
+            id: 2,
+            q: "2. Las notas de un estudiante son 3,0; 4,0; 3,5; 2,5; 4,0. ¿Cuál es el promedio?",
+            options: ["A. 3,4", "B. 3,5", "C. 3,6", "D. 4,0"],
+            correct: 0,
+            feedback: "Se suman las notas y se divide entre 5: 3,0 + 4,0 + 3,5 + 2,5 + 4,0 = 17,0. Luego 17,0 ÷ 5 = 3,4."
+        },
+        {
+            id: 3,
+            q: "3. Dados los datos ordenados 4, 6, 7, 9, 10, 12, 13. ¿Cuál es la mediana?",
+            options: ["A. 7", "B. 8", "C. 9", "D. 10"],
+            correct: 2,
+            feedback: "Hay 7 datos, así que la mediana es el valor central, es decir, el cuarto dato."
+        },
+        {
+            id: 4,
+            q: "4. En una encuesta, 15 de 50 estudiantes usan bicicleta para ir al colegio. ¿Qué porcentaje representa?",
+            options: ["A. 15%", "B. 25%", "C. 30%", "D. 35%"],
+            correct: 2,
+            feedback: "Se divide 15 entre 50: 15 ÷ 50 = 0,3. Eso equivale al 30%."
+        },
+        {
+            id: 5,
+            q: "5. En un conjunto de datos, el valor mayor es 28 y el menor es 11. ¿Cuál es el rango?",
+            options: ["A. 13", "B. 15", "C. 17", "D. 39"],
+            correct: 2,
+            feedback: "El rango se obtiene restando el menor al mayor: 28 - 11 = 17."
+        },
+        {
+            id: 6,
+            q: "6. Las frecuencias de una variable son: 2, 2, 3, 5, 5, 5, 6, 7. ¿Cuál es la moda?",
+            options: ["A. 2", "B. 3", "C. 5", "D. 7"],
+            correct: 2,
+            feedback: "La moda es el valor que más se repite. El 5 aparece tres veces, más que cualquier otro."
+        },
+        {
+            id: 7,
+            q: "7. En un salón de 40 estudiantes, 16 tienen celular propio. ¿Qué fracción representa esa cantidad?",
+            options: ["A. 2/5", "B. 3/5", "C. 4/5", "D. 1/4"],
+            correct: 0,
+            feedback: "La fracción es 16/40, que se simplifica dividiendo entre 8: 2/5."
+        },
+        {
+            id: 8,
+            q: "8. Si la media de 4 números es 12, ¿cuál es la suma total de esos números?",
+            options: ["A. 16", "B. 24", "C. 36", "D. 48"],
+            correct: 3,
+            feedback: "La media es suma entre cantidad de datos. Entonces, suma total = 12 × 4 = 48."
+        },
+        {
+            id: 9,
+            q: "9. En una tabla se muestra el número de hermanos de 20 estudiantes:\n• 0 hermanos: 4 estudiantes\n• 1 hermano: 6 estudiantes\n• 2 hermanos: 7 estudiantes\n• 3 hermanos: 3 estudiantes\n¿Cuál es la moda?",
+            options: ["A. 0", "B. 1", "C. 2", "D. 3"],
+            correct: 2,
+            feedback: "La moda corresponde al valor con mayor frecuencia. Aquí, 2 hermanos aparece en 7 estudiantes."
+        },
+        {
+            id: 10,
+            q: "10. Las edades de cinco jóvenes son 15, 16, 16, 17 y 20 años. ¿Cuál es la mediana?",
+            options: ["A. 15", "B. 16", "C. 17", "D. 20"],
+            correct: 1,
+            feedback: "Los datos ya están ordenados y el valor central es 16."
+        },
+        {
+            id: 11,
+            q: "11. En un curso, 24 estudiantes aprobaron matemáticas y 6 no aprobaron. ¿Qué porcentaje no aprobó?",
+            options: ["A. 10%", "B. 15%", "C. 20%", "D. 25%"],
+            correct: 2,
+            feedback: "En total hay 30 estudiantes. Entonces 6 ÷ 30 = 0,2, que equivale al 20%."
+        },
+        {
+            id: 12,
+            q: "12. Un estudiante registra el número de libros leídos en 5 meses: 1, 2, 2, 3, 4. ¿Cuál es la mediana?",
+            options: ["A. 1", "B. 2", "C. 3", "D. 4"],
+            correct: 1,
+            feedback: "Al haber 5 datos, la mediana es el tercer valor cuando están ordenados. Ese valor es 2."
+        },
+        {
+            id: 13,
+            q: "13. En una tabla se registra el número de hijos de 25 familias:\n• 0 hijos: 5 familias\n• 1 hijo: 8 familias\n• 2 hijos: 7 familias\n• 3 hijos: 5 familias\n¿Cuál es la moda?",
+            options: ["A. 0 hijos", "B. 1 hijo", "C. 2 hijos", "D. 3 hijos"],
+            correct: 1,
+            feedback: "La moda es el valor con mayor frecuencia. El número 1 aparece en 8 familias, que es la mayor cantidad."
+        },
+        {
+            id: 14,
+            q: "14. Las calificaciones de un estudiante en 4 periodos fueron: 4,0; 3,5; 4,5; 3,0. ¿Cuál es el promedio?",
+            options: ["A. 3,5", "B. 3,6", "C. 3,75", "D. 4,0"],
+            correct: 2,
+            feedback: "Se suman las calificaciones: 4,0 + 3,5 + 4,5 + 3,0 = 15,0. Luego se divide entre 4: 15,0 ÷ 4 = 3,75."
+        },
+        {
+            id: 15,
+            q: "15. Si los datos están ordenados así: 2, 4, 6, 8, 10, 12, 14, 16. ¿Cuál es la mediana?",
+            options: ["A. 7", "B. 8", "C. 9", "D. 10"],
+            correct: 2,
+            feedback: "Como hay 8 datos, la mediana es el promedio de los dos valores centrales: 8 y 10. Entonces (8 + 10) ÷ 2 = 9."
+        },
+        {
+            id: 16,
+            q: "16. En una encuesta a 60 estudiantes, 18 prefieren música, 12 deportes, 15 leer y 15 dibujar. ¿Qué porcentaje prefiere música?",
+            options: ["A. 20%", "B. 25%", "C. 30%", "D. 35%"],
+            correct: 2,
+            feedback: "Se calcula 18 ÷ 60 = 0,3, lo que equivale a 30%."
+        },
+        {
+            id: 17,
+            q: "17. Un estudiante obtiene los siguientes resultados en una prueba: 6, 8, 9, 10, 7. ¿Cuál es el rango?",
+            options: ["A. 3", "B. 4", "C. 5", "D. 6"],
+            correct: 1,
+            feedback: "El rango es la diferencia entre el valor mayor and el menor: 10 - 6 = 4."
+        },
+        {
+            id: 18,
+            q: "18. En un curso, la cantidad de libros leídos por 10 estudiantes fue: 1, 2, 2, 3, 3, 3, 4, 4, 4, 4. ¿Cuál es la moda?",
+            options: ["A. 2", "B. 3", "C. 4", "D. No existe moda"],
+            correct: 2,
+            feedback: "La moda es el dato que más se repite. El 4 aparece 4 veces, más que los demás valores."
+        },
+        {
+            id: 19,
+            q: "19. En una caja hay 5 bolas rojas, 3 azules y 2 verdes. Si se extrae una bola al azar, ¿cuál es la probabilidad de sacar una bola azul?",
+            options: ["A. 1/2", "B. 3/10", "C. 2/5", "D. 1/5"],
+            correct: 1,
+            feedback: "Hay 10 bolas en total y 3 son azules. La probabilidad es 3/10."
+        },
+        {
+            id: 20,
+            q: "20. La media de 5 números es 14. Si cuatro de ellos son 12, 15, 13 y 16, ¿cuál es el quinto número?",
+            options: ["A. 12", "B. 13", "C. 14", "D. 15"],
+            correct: 2,
+            feedback: "La suma total debe ser 14 × 5 = 70. Los cuatro números conocidos suman 56, así que el quinto es 70 - 56 = 14."
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let studentName = "";
+    let studentGroup = "";
+    let studentAnswers = [];
+    
+    let examTimer = null;
+    let totalSecondsRemaining = 26 * 60; // 26 minutos (1560 s)
+
+    const nameInput = document.getElementById('student-name');
+    const startBtn = document.getElementById('start-btn');
+    const setupScreen = document.getElementById('setup-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const nextBtn = document.getElementById('next-btn');
+    const progressFill = document.getElementById('progress');
+    const progressCount = document.getElementById('progress-count');
+    const globalTimerDisplay = document.getElementById('global-timer-display');
+
+    nameInput.addEventListener('input', () => {
+        startBtn.disabled = nameInput.value.trim().length < 3;
+    });
+
+    startBtn.addEventListener('click', () => {
+        studentName = nameInput.value.trim();
+        studentGroup = document.getElementById('student-group').value;
+        setupScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        
+        startGlobalTimer();
+        loadQuestion();
+    });
+
+    function startGlobalTimer() {
+        examTimer = setInterval(() => {
+            totalSecondsRemaining--;
+            
+            const minutes = Math.floor(totalSecondsRemaining / 60);
+            const seconds = totalSecondsRemaining % 60;
+            globalTimerDisplay.textContent = `Tiempo: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (totalSecondsRemaining <= 0) {
+                clearInterval(examTimer);
+                document.getElementById('sheet-status').textContent = "⏱️ ¡Tiempo agotado! Guardando respuestas...";
+                showResults();
+            }
+        }, 1000);
+    }
+
+    function loadQuestion() {
+        nextBtn.disabled = true;
+        const currentQuestion = questions[currentQuestionIndex];
+        
+        const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+        progressFill.style.width = `${progressPercent}%`;
+        progressCount.textContent = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
+
+        questionText.innerHTML = currentQuestion.q.replace(/\n/g, '<br>');
+        optionsContainer.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const li = document.createElement('li');
+            li.className = 'option-item';
+            li.textContent = option;
+            li.addEventListener('click', () => selectOption(index, li));
+            optionsContainer.appendChild(li);
+        });
+    }
+
+    function selectOption(index, element) {
+        document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+        element.classList.add('selected');
+        studentAnswers[currentQuestionIndex] = index;
+        nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            clearInterval(examTimer); 
+            showResults();
+        }
+    });
+
+    function showResults() {
+        clearInterval(examTimer); 
+        quizScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        globalTimerDisplay.textContent = "Tiempo: Finalizado";
+
+        let score = 0;
+        const reviewContainer = document.getElementById('review-container');
+        reviewContainer.innerHTML = '';
+
+        questions.forEach((q, index) => {
+            const studentChoice = studentAnswers[index];
+            const hasAnswered = studentChoice !== undefined;
+            const isCorrect = hasAnswered && (studentChoice === q.correct);
+            if (isCorrect) score++;
+
+            const reviewItem = document.createElement('div');
+            reviewItem.className = `review-item ${isCorrect ? 'correct-bg' : 'incorrect-bg'}`;
+            
+            reviewItem.innerHTML = `
+                <div class="review-status ${isCorrect ? 'status-correct' : 'status-incorrect'}">
+                    ${isCorrect ? '✓ Correcta' : '✗ Incorrecta'}
+                </div>
+                <p><strong>${q.q.replace(/\n/g, '<br>')}</strong></p>
+                <p style="margin-top: 5px; font-size:14px;">
+                    Tu respuesta: <span style="font-weight:600">${hasAnswered ? q.options[studentChoice] : 'No respondida (Sin tiempo)'}</span><br>
+                    Respuesta correcta: <span style="font-weight:600; color:var(--success);">${q.options[q.correct]}</span>
+                </p>
+                <div class="feedback-box">
+                    <strong>Explicación:</strong> ${q.feedback}
+                </div>
+            `;
+            reviewContainer.appendChild(reviewItem);
+        });
+
+        document.getElementById('student-summary').textContent = `Estudiante: ${studentName} | Curso: ${studentGroup}`;
+        document.getElementById('score-text').textContent = `${score}/${questions.length}`;
+        
+        const percentage = (score / questions.length) * 100;
+        document.getElementById('percentage-text').textContent = `Porcentaje de acierto: ${percentage.toFixed(1)}%`;
+
+        sendDataToGoogleSheets(score, percentage.toFixed(1));
+    }
+
+    function sendDataToGoogleSheets(score, percentage) {
+        if (SCRIPT_URL === https://script.google.com/macros/s/AKfycbxsgI8xPkUc3FKr3KQ5fbgRnbJ0GnEdtv84pd3Wmb89iK4g7Lrob5bw_G3g2SxP7F7fCg/exec || SCRIPT_URL === '') {
+            document.getElementById('sheet-status').textContent = "⚠️ Simulación guardada localmente (Script no configurado por el docente).";
+            document.getElementById('sheet-status').style.color = "orange";
+            return;
+        }
+
+        const data = {
+            nombre: studentName,
+            grupo: studentGroup,
+            puntaje: score,
+            porcentaje: percentage + "%",
+            respuestas: questions.map((q, idx) => {
+                const ans = studentAnswers[idx];
+                return `P${idx+1}: ${ans !== undefined ? q.options[ans].charAt(0) : '-'}`;
+            }).join(', ')
+        };
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            document.getElementById('sheet-status').textContent = "✓ ¡Resultados enviados con éxito al docente!";
+            document.getElementById('sheet-status').style.color = "var(--success)";
+        })
+        .catch(err => {
+            console.error(err);
+            document.getElementById('sheet-status').textContent = "❌ Error de conexión al enviar. Captura esta pantalla.";
+            document.getElementById('sheet-status').style.color = "var(--error)";
+        });
+    }
+</script>
+</body>
+</html>
